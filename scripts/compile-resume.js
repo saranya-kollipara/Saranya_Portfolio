@@ -378,6 +378,13 @@ const browserPaths = [
 let browserExe = browserPaths.find(p => fs.existsSync(p));
 
 if (!browserExe) {
+  if (fs.existsSync(tempHtmlPath)) {
+    fs.unlinkSync(tempHtmlPath);
+  }
+  if (fs.existsSync(outputPdfPath)) {
+    console.warn('No Chrome or Edge executable found; skipping PDF regeneration and keeping existing public/resume.pdf.');
+    process.exit(0);
+  }
   console.error('No Chrome or Edge executable found to render PDF.');
   process.exit(1);
 }
